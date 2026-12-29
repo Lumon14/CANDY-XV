@@ -10,9 +10,9 @@ Invitación web interactiva para los **15 años de Candy**, diseñada con temát
   - **Invitan:** Julliana del Pilar Samame Altamirano y Julio Reynaldo Samame Alvarez.
   - **Padrinos:** Ytala del Rocio Samame Altamirano y Julio César Samame Altamirano.
 - **Lugar del evento:** Local Casino de Guardia Civil, Calle Naturaleza 143 (referencia: a espaldas del colegio Manuel Pardo), con botón directo a Google Maps.
-- **Código de vestimenta y galería:** paleta sugerida para invitados y visor lightbox al tocar cada fotografía.
-- **Lista de regalos:** sugerencias con imágenes referenciales de productos peruanos (*skincare suave, maquillaje, perfumes, joyas, carteras, productos deportivos y peluches*).
-- **Lluvia de sobres (Yape, Transferencia bancaria y Efectivo):** selector de modalidad que resguarda datos sensibles (sin mostrar teléfonos ni números de cuenta en el sitio público), con campo **De**, **Dedicatoria**, subida de captura con vista previa y envío por WhatsApp.
+- **Código de vestimenta y galería:** vestimenta formal con imagen referencial, aviso destacado de color lila reservado para la quinceañera y visor lightbox para fotografías.
+- **Lista de regalos:** sugerencias con imágenes referenciales (*skincare suave, maquillaje, perfumes, joyas, carteras, productos deportivos y peluches suaves o antialérgicos*).
+- **Lluvia de sobres (Yape, Cuenta BCP y Efectivo):** selector de modalidad con datos de Cuenta BCP y Yape, campo **De**, **Dedicatoria**, subida de captura con vista previa y envío por WhatsApp.
 - **Confirmación (RSVP) con doble fecha de corte:** soporta dos fechas sin duplicar la página (`22 de Enero` por defecto o `?corte=22`, y `31 de Enero` con `?corte=31`), registrando nombre y cantidad de sillas/platos.
 - **Panel sutil de organización (solo familia):** accesible con 5 toques en el emblema de mariposa del pie de página (o `?mama=1`) para ver sillas seguras (22 Ene) vs. por reconfirmar (31 Ene), copiar ambos enlaces, filtrar y exportar a CSV. Ver [docs/google-sheets-rsvp.md](docs/google-sheets-rsvp.md) para sincronización en la nube entre dispositivos.
 
@@ -36,7 +36,7 @@ CANDY-XV/
 
 ## Personalización rápida
 
-Los datos principales (nombre, fecha del evento, enlace de Google Maps y música) se encuentran centralizados en el objeto `CONFIG` al inicio de `js/main.js`. No se exponen números telefónicos ni cuentas bancarias en el código público.
+Los datos principales (nombre, fecha del evento, enlace de Google Maps, Cuenta BCP, Yape y música) se encuentran centralizados en el objeto `CONFIG` al inicio de `js/main.js`.
 
 ## Vista previa local
 

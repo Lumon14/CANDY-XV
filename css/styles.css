@@ -655,48 +655,34 @@ section {
 }
 
 .dresscode-desc {
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   color: var(--text-muted);
   line-height: 1.7;
-  margin: 0.9rem 0 1.6rem;
+  margin: 0.8rem 0 1.4rem;
 }
 
-.color-palette {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.15rem;
-  margin-bottom: 1.4rem;
+.dresscode-figure {
+  max-width: 340px;
+  margin: 0 auto 1.4rem;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(212, 175, 55, 0.5);
+  box-shadow: var(--shadow-soft);
 }
 
-.palette-swatch {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.palette-swatch span {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.palette-dot {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-  box-shadow: 0 4px 12px rgba(90, 24, 154, 0.14);
+.dresscode-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .dresscode-note {
   font-family: var(--font-serif);
-  font-size: 1rem;
+  font-size: clamp(1.3rem, 3.8vw, 1.65rem);
+  font-weight: 700;
   color: var(--purple-royal);
-  font-style: italic;
+  font-style: normal;
+  line-height: 1.35;
 }
 
 /* ── GALERÍA ── */
@@ -766,7 +752,7 @@ section {
   cursor: pointer;
 }
 
-/* ── LISTA DE REGALOS (CON IMÁGENES DE PRODUCTOS PERUANOS) ── */
+/* ── LISTA DE REGALOS ── */
 .gifts-showcase-grid {
   display: flex;
   flex-wrap: wrap;

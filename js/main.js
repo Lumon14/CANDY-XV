@@ -10,6 +10,12 @@ const CONFIG = {
   eventDate: new Date('2027-02-06T20:00:00'),
   partyMaps: 'https://www.google.com/maps/search/?api=1&query=Casino+de+la+Guardia+Civil+Calle+Naturaleza+143+Chiclayo+Peru',
   musicSrc: 'audio/musica.mp3',
+  bankName: 'Cuenta BCP',
+  accountHolder: 'Julliana del Pilar Samame Altamirano',
+  accountNumber: '30598090408007',
+  cciNumber: '',
+  yapeHolder: 'Julliana del Pilar Samame Altamirano',
+  yapeNumber: '978 329 692',
   mamaPin: '2027',
   rsvpEndpoint: '',
 };
@@ -508,7 +514,55 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove('show'), 2800);
 }
 
+function copyText(value, label) {
+  const clean = value.trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(clean)
+      .then(() => showToast(`${label} copiado al portapapeles`))
+      .catch(() => fallbackCopy(clean, label));
+  } else {
+    fallbackCopy(clean, label);
+  }
+}
+
+function fallbackCopy(value, label) {
+  const el = document.createElement('textarea');
+  el.value = value;
+  document.body.appendChild(el);
+  el.select();
+  document.execCommand('copy');
+  document.body.removeChild(el);
+  showToast(`${label} copiado`);
+}
+
 function initGiftAccountsAndReceipt() {
+  const fieldMap = {
+    'bank-name': CONFIG.bankName,
+    'account-holder': CONFIG.accountHolder,
+    'bank-account-number': CONFIG.accountNumber,
+    'bank-cci-number': CONFIG.cciNumber,
+    'yape-holder': CONFIG.yapeHolder,
+    'yape-number': CONFIG.yapeNumber,
+  };
+
+  Object.entries(fieldMap).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  });
+
+  const cciBox = document.getElementById('cci-box');
+  if (cciBox) {
+    cciBox.classList.toggle('hidden', !CONFIG.cciNumber);
+  }
+
+  document.querySelectorAll('[data-copy-target]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetEl = document.getElementById(btn.dataset.copyTarget);
+      if (!targetEl) return;
+      copyText(targetEl.textContent, btn.dataset.copyLabel || 'Dato');
+    });
+  });
+
   const form           = document.getElementById('gift-receipt-form');
   const fromInput      = document.getElementById('gift-from');
   const dedInput       = document.getElementById('gift-dedication');
@@ -552,7 +606,7 @@ function initGiftAccountsAndReceipt() {
     const isCash = method === 'Efectivo';
 
     if (infoYape) infoYape.classList.toggle('hidden', method !== 'Yape');
-    if (infoBcp)  infoBcp.classList.toggle('hidden', method !== 'Transferencia bancaria');
+    if (infoBcp)  infoBcp.classList.toggle('hidden', method !== 'Cuenta BCP');
     if (infoCash) infoCash.classList.toggle('hidden', !isCash);
 
     if (screenshotGrp) screenshotGrp.classList.toggle('hidden', isCash);
