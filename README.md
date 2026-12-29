@@ -13,7 +13,8 @@ Invitación web interactiva para los **15 años de Candy**, diseñada con temát
 - **Código de vestimenta y galería:** paleta sugerida para invitados y visor lightbox al tocar cada fotografía.
 - **Lista de regalos:** sugerencias con imágenes referenciales de productos peruanos (*skincare suave, maquillaje, perfumes, joyas, carteras, productos deportivos y peluches*).
 - **Lluvia de sobres (Yape, Transferencia bancaria y Efectivo):** selector de modalidad que resguarda datos sensibles (sin mostrar teléfonos ni números de cuenta en el sitio público), con campo **De**, **Dedicatoria**, subida de captura con vista previa y envío por WhatsApp.
-- **Confirmación (RSVP):** enlace directo a WhatsApp para confirmar asistencia.
+- **Confirmación (RSVP) con doble fecha de corte:** soporta dos fechas sin duplicar la página (`22 de Enero` por defecto o `?corte=22`, y `31 de Enero` con `?corte=31`), registrando nombre y cantidad de sillas/platos.
+- **Panel sutil de organización (solo familia):** accesible con 5 toques en el emblema de mariposa del pie de página (o `?mama=1`) para ver sillas seguras (22 Ene) vs. por reconfirmar (31 Ene), copiar ambos enlaces, filtrar y exportar a CSV. Ver [docs/google-sheets-rsvp.md](docs/google-sheets-rsvp.md) para sincronización en la nube entre dispositivos.
 
 ## Estructura del proyecto
 

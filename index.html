@@ -593,22 +593,67 @@
 
       <div class="rsvp-card">
         <p class="rsvp-note">
-          Confirma tu asistencia antes del <strong>27 de Enero de 2027</strong>.
+          Confirma tu asistencia antes del <strong id="rsvp-deadline">22 de Enero de 2027</strong>.
         </p>
 
-        <a href="#" id="btn-whatsapp" class="btn-whatsapp" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.18 0 .43-.07.67.51.24.58.82 2.01.89 2.16.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.58.35.08.13.08.74-.16 1.42z"/>
-          </svg>
-          Confirmar por WhatsApp
-        </a>
-        <p class="rsvp-hint">Se abrirá WhatsApp con el mensaje listo para elegir el contacto de la familia.</p>
+        <form id="rsvp-form" class="rsvp-form" novalidate>
+          <div class="form-group">
+            <label for="rsvp-name">Tu nombre y apellido:</label>
+            <input type="text" id="rsvp-name" placeholder="Ej: María Pérez" maxlength="90" required />
+          </div>
+
+          <div class="rsvp-row-2">
+            <div class="form-group">
+              <label for="rsvp-seats">Personas que asisten:</label>
+              <select id="rsvp-seats">
+                <option value="1">1 persona</option>
+                <option value="2">2 personas</option>
+                <option value="3">3 personas</option>
+                <option value="4">4 personas</option>
+                <option value="5">5 personas</option>
+                <option value="6">6 personas</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Asistencia:</label>
+              <div class="method-pills" role="radiogroup" aria-label="Respuesta de asistencia">
+                <label class="method-pill">
+                  <input type="radio" name="rsvpAttending" value="si" checked />
+                  <span>Sí, asistiré</span>
+                </label>
+                <label class="method-pill">
+                  <input type="radio" name="rsvpAttending" value="no" />
+                  <span>No podré</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit-receipt" id="btn-rsvp-submit">
+            Confirmar asistencia
+          </button>
+        </form>
+
+        <div id="rsvp-success" class="rsvp-success hidden">
+          <p class="rsvp-done-title" id="rsvp-done-title">Gracias por confirmar</p>
+          <p class="rsvp-done-detail" id="rsvp-done-detail"></p>
+
+          <a href="#" id="btn-whatsapp" class="btn-whatsapp" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.18 0 .43-.07.67.51.24.58.82 2.01.89 2.16.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.58.35.08.13.08.74-.16 1.42z"/>
+            </svg>
+            Enviar confirmación por WhatsApp
+          </a>
+          <p class="rsvp-hint">Se abrirá WhatsApp con tu confirmación lista para enviarla a la familia.</p>
+          <button type="button" id="btn-rsvp-again" class="btn-reset-receipt">Modificar respuesta</button>
+        </div>
       </div>
     </section>
 
     <!-- FOOTER CON DERECHOS DE CREACIÓN -->
     <footer>
-      <div class="footer-crest" aria-hidden="true">
+      <div class="footer-crest" id="footer-secret-trigger" aria-hidden="true">
         <svg viewBox="0 0 64 48" width="38" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M31 24 C21 8, 5 7, 7 20 C8 28, 19 29, 31 25.5 Z M31 25.5 C21 28, 13 36, 18 42 C23 46, 29 37, 31 28 Z" fill="#f9e79f" stroke="#d4af37" stroke-width="1.6"/>
           <path d="M33 24 C43 8, 59 7, 57 20 C56 28, 45 29, 33 25.5 Z M33 25.5 C43 28, 51 36, 46 42 C41 46, 35 37, 33 28 Z" fill="#f9e79f" stroke="#d4af37" stroke-width="1.6"/>
@@ -633,6 +678,105 @@
 
   <!-- TOAST -->
   <div id="toast" class="toast"></div>
+
+  <!-- PANEL SUTIL PRIVADO (SOLO ORGANIZACIÓN / MAMÁ) -->
+  <div id="mama-modal" class="mama-modal hidden" role="dialog" aria-modal="true" aria-label="Control de asistencia">
+    <div class="mama-dialog">
+      <button type="button" class="mama-close" id="mama-close" aria-label="Cerrar panel">✕</button>
+
+      <!-- Acceso discreto -->
+      <div id="mama-pin-view" class="mama-pin-view">
+        <p class="section-label">Organización del evento</p>
+        <h3 class="mama-title">Acceso Privado</h3>
+        <p class="mama-subtitle">Ingresa la clave para revisar las confirmaciones y sillas reservadas.</p>
+        <form id="mama-pin-form" class="mama-pin-form">
+          <input type="password" id="mama-pin-input" placeholder="Clave de acceso" autocomplete="off" required />
+          <button type="submit" class="btn-submit-receipt">Entrar</button>
+        </form>
+      </div>
+
+      <!-- Panel de control -->
+      <div id="mama-dashboard" class="mama-dashboard hidden">
+        <div class="mama-header">
+          <div>
+            <p class="section-label">Control de mesas y sillas</p>
+            <h3 class="mama-title">Confirmaciones de Invitados</h3>
+          </div>
+          <div class="mama-header-actions">
+            <button type="button" id="btn-sync-cloud" class="btn-copy-sm hidden">Sincronizar</button>
+            <button type="button" id="btn-export-csv" class="btn-copy-sm">Exportar CSV</button>
+          </div>
+        </div>
+
+        <!-- Resumen de platos / sillas -->
+        <div class="mama-stats-grid">
+          <div class="mama-stat stat-safe">
+            <span class="stat-tag">Corte 22 de Enero (Seguros)</span>
+            <strong id="stat-safe-seats">0</strong>
+            <span class="stat-sub" id="stat-safe-groups">0 confirmaciones</span>
+          </div>
+          <div class="mama-stat stat-late">
+            <span class="stat-tag">Corte 31 de Enero (Por reconfirmar)</span>
+            <strong id="stat-late-seats">0</strong>
+            <span class="stat-sub" id="stat-late-groups">0 confirmaciones</span>
+          </div>
+          <div class="mama-stat stat-total">
+            <span class="stat-tag">Total sillas confirmadas</span>
+            <strong id="stat-total-seats">0</strong>
+            <span class="stat-sub" id="stat-declined">0 no asisten</span>
+          </div>
+        </div>
+
+        <!-- Links de las 2 fechas -->
+        <div class="mama-links-box">
+          <p class="mama-box-title">Tus 2 enlaces de invitación (sin que los invitados noten diferencia):</p>
+          <div class="mama-link-row">
+            <span><strong>Invitación 1 — Corte 22 de Enero:</strong> <code id="link-corte-22"></code></span>
+            <button type="button" class="btn-copy-sm" id="btn-copy-link-22">Copiar</button>
+          </div>
+          <div class="mama-link-row">
+            <span><strong>Invitación 2 — Corte 31 de Enero:</strong> <code id="link-corte-31"></code></span>
+            <button type="button" class="btn-copy-sm" id="btn-copy-link-31">Copiar</button>
+          </div>
+          <p class="mama-cloud-note" id="mama-cloud-note"></p>
+        </div>
+
+        <!-- Registro rápido manual -->
+        <form id="mama-add-form" class="mama-add-form">
+          <p class="mama-box-title">Registrar o actualizar confirmación recibida por WhatsApp:</p>
+          <div class="mama-add-grid">
+            <input type="text" id="mama-add-name" placeholder="Nombre del invitado o familia" required />
+            <select id="mama-add-seats">
+              <option value="1">1 silla</option>
+              <option value="2">2 sillas</option>
+              <option value="3">3 sillas</option>
+              <option value="4">4 sillas</option>
+              <option value="5">5 sillas</option>
+              <option value="6">6 sillas</option>
+            </select>
+            <select id="mama-add-cutoff">
+              <option value="22-ene">22 Ene (Seguro)</option>
+              <option value="31-ene">31 Ene (Tardío)</option>
+            </select>
+            <button type="submit" class="btn-copy-sm">Agregar</button>
+          </div>
+        </form>
+
+        <!-- Filtros y lista -->
+        <div class="mama-filters">
+          <div class="mama-filter-tabs" id="mama-filter-tabs">
+            <button type="button" class="filter-tab active" data-filter="all">Todos</button>
+            <button type="button" class="filter-tab" data-filter="seguro">22 Ene (Seguros)</button>
+            <button type="button" class="filter-tab" data-filter="tardio">31 Ene (Por reconfirmar)</button>
+            <button type="button" class="filter-tab" data-filter="no-asiste">No asisten</button>
+          </div>
+          <input type="search" id="mama-search" class="mama-search" placeholder="Buscar por nombre..." />
+        </div>
+
+        <div id="mama-list" class="mama-list"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- BOTÓN MÚSICA -->
   <button id="music-btn" class="hidden" aria-label="Reproducir o pausar música"></button>

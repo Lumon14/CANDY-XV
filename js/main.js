@@ -10,7 +10,11 @@ const CONFIG = {
   eventDate: new Date('2027-02-06T20:00:00'),
   partyMaps: 'https://www.google.com/maps/search/?api=1&query=Casino+de+la+Guardia+Civil+Calle+Naturaleza+143+Chiclayo+Peru',
   musicSrc: 'audio/musica.mp3',
+  mamaPin: '2027',
+  rsvpEndpoint: '',
 };
+
+const STORAGE_KEY_RSVPS = 'candy_xv_rsvps_v1';
 
 const ICON_MUSIC_NOTE = `
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -27,9 +31,473 @@ const ICON_MUSIC_PAUSE = `
   </svg>
 `;
 
-function buildWhatsAppLink() {
-  const message = `Hola, confirmo mi asistencia para los 15 años de ${CONFIG.quinceañera}.`;
-  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+function getActiveCutoff() {
+  const params = new URLSearchParams(window.location.search);
+  const raw = (params.get('corte') || params.get('fecha') || params.get('grupo') || '').trim().toLowerCase();
+  if (raw === '31' || raw === '2' || raw === '31-ene') {
+    return { code: '31-ene', label: '31 de Enero de 2027', shortLabel: '31 de Enero' };
+  }
+  return { code: '22-ene', label: '22 de Enero de 2027', shortLabel: '22 de Enero' };
+}
+
+function loadLocalRsvps() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_RSVPS);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveLocalRsvps(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY_RSVPS, JSON.stringify(list));
+  } catch (_) {}
+}
+
+function upsertLocalRsvp(entry) {
+  const list = loadLocalRsvps();
+  const idx = list.findIndex(item => item.id === entry.id);
+  if (idx >= 0) {
+    list[idx] = entry;
+  } else {
+    list.unshift(entry);
+  }
+  saveLocalRsvps(list);
+  return list;
+}
+
+async function sendRsvpToCloud(entry) {
+  if (!CONFIG.rsvpEndpoint) return false;
+  try {
+    await fetch(CONFIG.rsvpEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'upsert', entry }),
+    });
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function fetchRsvpsFromCloud() {
+  if (!CONFIG.rsvpEndpoint) return null;
+  try {
+    const res = await fetch(CONFIG.rsvpEndpoint);
+    if (!res.ok) return null;
+    const data = await res.json();
+    return Array.isArray(data) ? data : (Array.isArray(data.records) ? data.records : null);
+  } catch (_) {
+    return null;
+  }
+}
+
+function initRsvpSection() {
+  const cutoff = getActiveCutoff();
+  const deadlineEl = document.getElementById('rsvp-deadline');
+  if (deadlineEl) deadlineEl.textContent = cutoff.label;
+
+  const form       = document.getElementById('rsvp-form');
+  const nameInput  = document.getElementById('rsvp-name');
+  const seatsInput = document.getElementById('rsvp-seats');
+  const successBox = document.getElementById('rsvp-success');
+  const doneTitle  = document.getElementById('rsvp-done-title');
+  const doneDetail = document.getElementById('rsvp-done-detail');
+  const waBtn      = document.getElementById('btn-whatsapp');
+  const againBtn   = document.getElementById('btn-rsvp-again');
+
+  if (!form) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const guestName = (nameInput.value || '').trim();
+    const seats = parseInt(seatsInput.value, 10) || 1;
+    const attendingEl = document.querySelector('input[name="rsvpAttending"]:checked');
+    const attending = !attendingEl || attendingEl.value === 'si';
+
+    if (!guestName) {
+      showToast('Por favor escribe tu nombre y apellido');
+      nameInput.focus();
+      return;
+    }
+
+    const status = !attending
+      ? 'no-asiste'
+      : (cutoff.code === '22-ene' ? 'seguro' : 'tardio');
+
+    const entry = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      name: guestName,
+      seats: attending ? seats : 0,
+      attending,
+      cutoff: cutoff.code,
+      status,
+      createdAt: new Date().toISOString(),
+    };
+
+    upsertLocalRsvp(entry);
+    sendRsvpToCloud(entry);
+
+    if (doneTitle) {
+      doneTitle.textContent = attending
+        ? `Gracias por confirmar, ${guestName}`
+        : `Gracias por avisarnos, ${guestName}`;
+    }
+    if (doneDetail) {
+      doneDetail.textContent = attending
+        ? `Asistencia registrada para ${seats} ${seats === 1 ? 'persona' : 'personas'} (fecha de corte: ${cutoff.shortLabel}).`
+        : 'Agradecemos mucho tu respuesta y cariño para Candy.';
+    }
+
+    const waMessage = attending
+      ? `Hola, confirmo mi asistencia para los 15 años de ${CONFIG.quinceañera}.\nNombre: ${guestName}\nPersonas: ${seats}\nConfirmación: ${cutoff.shortLabel}`
+      : `Hola, agradezco la invitación a los 15 años de ${CONFIG.quinceañera}, pero en esta ocasión no podré asistir.\nNombre: ${guestName}`;
+
+    if (waBtn) {
+      waBtn.href = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+    }
+
+    form.classList.add('hidden');
+    if (successBox) successBox.classList.remove('hidden');
+    showToast('Respuesta registrada');
+  });
+
+  if (againBtn) {
+    againBtn.addEventListener('click', () => {
+      if (successBox) successBox.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+  }
+}
+
+function initMamaPanel() {
+  const modal      = document.getElementById('mama-modal');
+  const closeBtn   = document.getElementById('mama-close');
+  const pinView    = document.getElementById('mama-pin-view');
+  const pinForm    = document.getElementById('mama-pin-form');
+  const pinInput   = document.getElementById('mama-pin-input');
+  const dashboard  = document.getElementById('mama-dashboard');
+  const trigger    = document.getElementById('footer-secret-trigger');
+
+  if (!modal || !pinForm || !dashboard) return;
+
+  let currentFilter = 'all';
+  let searchQuery = '';
+
+  function openModal() {
+    modal.classList.remove('hidden');
+    const unlocked = sessionStorage.getItem('candy_mama_unlocked') === '1';
+    if (unlocked) {
+      showDashboard();
+    } else {
+      pinView.classList.remove('hidden');
+      dashboard.classList.add('hidden');
+      if (pinInput) {
+        pinInput.value = '';
+        pinInput.focus();
+      }
+    }
+  }
+
+  function closeModal() {
+    modal.classList.add('hidden');
+  }
+
+  function getInviteBaseUrl() {
+    return `${window.location.origin}${window.location.pathname}`;
+  }
+
+  function copyLink(url, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => showToast(`${label} copiado`));
+    } else {
+      const el = document.createElement('textarea');
+      el.value = url;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showToast(`${label} copiado`);
+    }
+  }
+
+  function renderDashboard() {
+    const list = loadLocalRsvps();
+
+    let safeSeats = 0;
+    let safeGroups = 0;
+    let lateSeats = 0;
+    let lateGroups = 0;
+    let declinedGroups = 0;
+
+    list.forEach(item => {
+      const seats = Number(item.seats) || 0;
+      if (item.status === 'seguro') {
+        safeSeats += seats;
+        safeGroups += 1;
+      } else if (item.status === 'tardio') {
+        lateSeats += seats;
+        lateGroups += 1;
+      } else {
+        declinedGroups += 1;
+      }
+    });
+
+    const elSafeSeats = document.getElementById('stat-safe-seats');
+    const elSafeGrp   = document.getElementById('stat-safe-groups');
+    const elLateSeats = document.getElementById('stat-late-seats');
+    const elLateGrp   = document.getElementById('stat-late-groups');
+    const elTotal     = document.getElementById('stat-total-seats');
+    const elDeclined  = document.getElementById('stat-declined');
+
+    if (elSafeSeats) elSafeSeats.textContent = String(safeSeats);
+    if (elSafeGrp)   elSafeGrp.textContent   = `${safeGroups} ${safeGroups === 1 ? 'confirmación' : 'confirmaciones'}`;
+    if (elLateSeats) elLateSeats.textContent = String(lateSeats);
+    if (elLateGrp)   elLateGrp.textContent   = `${lateGroups} ${lateGroups === 1 ? 'confirmación' : 'confirmaciones'}`;
+    if (elTotal)     elTotal.textContent     = String(safeSeats + lateSeats);
+    if (elDeclined)  elDeclined.textContent  = `${declinedGroups} no asisten`;
+
+    const listEl = document.getElementById('mama-list');
+    if (!listEl) return;
+
+    const filtered = list.filter(item => {
+      if (currentFilter !== 'all' && item.status !== currentFilter) return false;
+      if (searchQuery && !item.name.toLowerCase().includes(searchQuery)) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<p class="mama-empty">No hay registros en esta vista todavía.</p>';
+      return;
+    }
+
+    listEl.innerHTML = '';
+    filtered.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'mama-row';
+
+      const info = document.createElement('div');
+      const title = document.createElement('div');
+      title.className = 'mama-row-name';
+      title.textContent = item.name;
+
+      const meta = document.createElement('div');
+      meta.className = 'mama-row-meta';
+      const cutoffText = item.cutoff === '31-ene' ? 'Corte 31 Ene' : 'Corte 22 Ene';
+      const seatsText = item.status === 'no-asiste'
+        ? '0 sillas'
+        : `${item.seats} ${Number(item.seats) === 1 ? 'silla' : 'sillas'}`;
+      meta.textContent = `${seatsText} · ${cutoffText}`;
+
+      info.appendChild(title);
+      info.appendChild(meta);
+
+      const actions = document.createElement('div');
+      actions.className = 'mama-row-actions';
+
+      const badge = document.createElement('span');
+      badge.className = `badge-status badge-${item.status}`;
+      badge.textContent = item.status === 'seguro'
+        ? 'Seguro'
+        : (item.status === 'tardio' ? 'Por reconfirmar' : 'No asiste');
+
+      const sel = document.createElement('select');
+      sel.className = 'mama-row-select';
+      [
+        { val: 'seguro', text: 'Seguro' },
+        { val: 'tardio', text: 'Por reconfirmar' },
+        { val: 'no-asiste', text: 'No asiste' },
+      ].forEach(opt => {
+        const o = document.createElement('option');
+        o.value = opt.val;
+        o.textContent = opt.text;
+        if (item.status === opt.val) o.selected = true;
+        sel.appendChild(o);
+      });
+
+      sel.addEventListener('change', () => {
+        const updated = {
+          ...item,
+          status: sel.value,
+          attending: sel.value !== 'no-asiste',
+          seats: sel.value === 'no-asiste' ? 0 : (Number(item.seats) || 1),
+        };
+        upsertLocalRsvp(updated);
+        sendRsvpToCloud(updated);
+        renderDashboard();
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'mama-del-btn';
+      delBtn.textContent = 'Quitar';
+      delBtn.addEventListener('click', () => {
+        const remaining = loadLocalRsvps().filter(r => r.id !== item.id);
+        saveLocalRsvps(remaining);
+        renderDashboard();
+      });
+
+      actions.appendChild(badge);
+      actions.appendChild(sel);
+      actions.appendChild(delBtn);
+
+      row.appendChild(info);
+      row.appendChild(actions);
+      listEl.appendChild(row);
+    });
+  }
+
+  async function showDashboard() {
+    pinView.classList.add('hidden');
+    dashboard.classList.remove('hidden');
+
+    const baseUrl = getInviteBaseUrl();
+    const link22 = `${baseUrl}?corte=22`;
+    const link31 = `${baseUrl}?corte=31`;
+    const el22 = document.getElementById('link-corte-22');
+    const el31 = document.getElementById('link-corte-31');
+    if (el22) el22.textContent = link22;
+    if (el31) el31.textContent = link31;
+
+    const btn22 = document.getElementById('btn-copy-link-22');
+    const btn31 = document.getElementById('btn-copy-link-31');
+    if (btn22) btn22.onclick = () => copyLink(link22, 'Enlace 22 de Enero');
+    if (btn31) btn31.onclick = () => copyLink(link31, 'Enlace 31 de Enero');
+
+    const cloudNote = document.getElementById('mama-cloud-note');
+    const syncBtn = document.getElementById('btn-sync-cloud');
+    if (CONFIG.rsvpEndpoint) {
+      if (syncBtn) syncBtn.classList.remove('hidden');
+      if (cloudNote) cloudNote.textContent = 'Sincronización en la nube activa (Google Sheets).';
+      const cloudData = await fetchRsvpsFromCloud();
+      if (cloudData) {
+        saveLocalRsvps(cloudData);
+      }
+    } else if (cloudNote) {
+      cloudNote.textContent = 'Modo local activo: también puedes conectar Google Sheets (ver docs/google-sheets-rsvp.md) para ver automáticamente las confirmaciones enviadas desde otros celulares.';
+    }
+
+    renderDashboard();
+  }
+
+  pinForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if ((pinInput.value || '').trim() === CONFIG.mamaPin) {
+      sessionStorage.setItem('candy_mama_unlocked', '1');
+      showDashboard();
+    } else {
+      showToast('Clave incorrecta');
+      pinInput.focus();
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  const addForm   = document.getElementById('mama-add-form');
+  const addName   = document.getElementById('mama-add-name');
+  const addSeats  = document.getElementById('mama-add-seats');
+  const addCutoff = document.getElementById('mama-add-cutoff');
+
+  if (addForm) {
+    addForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (addName.value || '').trim();
+      if (!name) return;
+      const cutoff = addCutoff.value;
+      const entry = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        name,
+        seats: parseInt(addSeats.value, 10) || 1,
+        attending: true,
+        cutoff,
+        status: cutoff === '22-ene' ? 'seguro' : 'tardio',
+        createdAt: new Date().toISOString(),
+      };
+      upsertLocalRsvp(entry);
+      sendRsvpToCloud(entry);
+      addForm.reset();
+      renderDashboard();
+      showToast('Invitado agregado');
+    });
+  }
+
+  document.querySelectorAll('#mama-filter-tabs .filter-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#mama-filter-tabs .filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter || 'all';
+      renderDashboard();
+    });
+  });
+
+  const searchInput = document.getElementById('mama-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      searchQuery = (searchInput.value || '').trim().toLowerCase();
+      renderDashboard();
+    });
+  }
+
+  const syncBtn = document.getElementById('btn-sync-cloud');
+  if (syncBtn) {
+    syncBtn.addEventListener('click', async () => {
+      const cloudData = await fetchRsvpsFromCloud();
+      if (cloudData) {
+        saveLocalRsvps(cloudData);
+        renderDashboard();
+        showToast('Lista sincronizada');
+      } else {
+        showToast('No se pudo conectar con la nube');
+      }
+    });
+  }
+
+  const exportBtn = document.getElementById('btn-export-csv');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      const list = loadLocalRsvps();
+      const header = 'Nombre,Sillas,Corte,Estado,Fecha\n';
+      const rows = list.map(r => {
+        const cleanName = `"${String(r.name || '').replace(/"/g, '""')}"`;
+        return `${cleanName},${r.seats || 0},${r.cutoff || ''},${r.status || ''},${r.createdAt || ''}`;
+      }).join('\n');
+      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'confirmaciones-candy-xv.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  // Acceso sutil: 5 toques en el emblema del pie de página o ?mama=1
+  let taps = 0;
+  let tapTimer = null;
+  if (trigger) {
+    trigger.addEventListener('click', () => {
+      taps += 1;
+      clearTimeout(tapTimer);
+      if (taps >= 5) {
+        taps = 0;
+        openModal();
+      } else {
+        tapTimer = setTimeout(() => { taps = 0; }, 1600);
+      }
+    });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mama') === '1') {
+    openModal();
+  }
 }
 
 function showToast(message) {
@@ -339,9 +807,6 @@ document.addEventListener('DOMContentLoaded', () => {
     el.textContent = CONFIG.quinceañera;
   });
 
-  const waBtn = document.getElementById('btn-whatsapp');
-  if (waBtn) waBtn.href = buildWhatsAppLink();
-
   const partyBtn = document.getElementById('btn-party-maps');
   if (partyBtn) partyBtn.href = CONFIG.partyMaps;
 
@@ -356,4 +821,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initMusicButton();
   initGallery();
   initGiftAccountsAndReceipt();
+  initRsvpSection();
+  initMamaPanel();
 });
