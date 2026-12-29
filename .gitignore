@@ -1,0 +1,26 @@
+# Sistema operativo (Windows / macOS)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Dependencias y logs (en caso de usar herramientas Node locales)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# Variables de entorno y archivos temporales
+.env
+.env.local
+*.tmp
+*.bak

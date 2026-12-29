@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Invitación de quinceañera de Candy — Celebra con nosotros este momento especial el 06 de Febrero de 2027." />
+  <meta name="theme-color" content="#5a189a" />
+  <title>Quinceañera de Candy — 06 de Febrero 2027</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+  <link rel="apple-touch-icon" href="img/favicon.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="Quinceañera de Candy" />
+  <meta property="og:description" content="Estás cordialmente invitado a celebrar mis 15 años el 06 de Febrero de 2027." />
+  <meta property="og:type"        content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Tailwind CSS (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Audio de Fondo -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="audio/musica.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- PANTALLA DEL SOBRE (TEMÁTICA MARIPOSAS) -->
+  <div id="envelope-screen" role="dialog" aria-label="Sobre de invitación">
+
+    <!-- Mariposas doradas y lilas flotantes -->
+    <div class="butterflies-layer" aria-hidden="true">
+      <span class="sky-butterfly bf-1">
+        <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="bf-wing-l" d="M31 24 C22 8, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="rgba(249,231,159,0.85)" stroke="#d4af37" stroke-width="1.3"/>
+          <path class="bf-wing-r" d="M33 24 C42 8, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="rgba(249,231,159,0.85)" stroke="#d4af37" stroke-width="1.3"/>
+          <rect x="30.8" y="16" width="2.4" height="17" rx="1.2" fill="#d4af37"/>
+        </svg>
+      </span>
+      <span class="sky-butterfly bf-2">
+        <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="bf-wing-l" d="M31 24 C22 8, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="rgba(226,198,248,0.75)" stroke="#d4af37" stroke-width="1.3"/>
+          <path class="bf-wing-r" d="M33 24 C42 8, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="rgba(226,198,248,0.75)" stroke="#d4af37" stroke-width="1.3"/>
+          <rect x="30.8" y="16" width="2.4" height="17" rx="1.2" fill="#f9e79f"/>
+        </svg>
+      </span>
+      <span class="sky-butterfly bf-3">
+        <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="bf-wing-l" d="M31 24 C22 8, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="rgba(249,231,159,0.75)" stroke="#d4af37" stroke-width="1.3"/>
+          <path class="bf-wing-r" d="M33 24 C42 8, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="rgba(249,231,159,0.75)" stroke="#d4af37" stroke-width="1.3"/>
+          <rect x="30.8" y="16" width="2.4" height="17" rx="1.2" fill="#d4af37"/>
+        </svg>
+      </span>
+      <span class="sky-butterfly bf-4">
+        <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="bf-wing-l" d="M31 24 C22 8, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="rgba(245,200,220,0.7)" stroke="#f9e79f" stroke-width="1.3"/>
+          <path class="bf-wing-r" d="M33 24 C42 8, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="rgba(245,200,220,0.7)" stroke="#f9e79f" stroke-width="1.3"/>
+          <rect x="30.8" y="16" width="2.4" height="17" rx="1.2" fill="#f9e79f"/>
+        </svg>
+      </span>
+      <span class="sky-butterfly bf-5">
+        <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="bf-wing-l" d="M31 24 C22 8, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="rgba(249,231,159,0.7)" stroke="#d4af37" stroke-width="1.3"/>
+          <path class="bf-wing-r" d="M33 24 C42 8, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="rgba(249,231,159,0.7)" stroke="#d4af37" stroke-width="1.3"/>
+          <rect x="30.8" y="16" width="2.4" height="17" rx="1.2" fill="#d4af37"/>
+        </svg>
+      </span>
+    </div>
+
+    <div class="envelope-wrapper" id="envelope-wrapper" tabindex="0">
+
+      <div class="envelope-letter">
+        <span class="letter-crest" aria-hidden="true">
+          <svg viewBox="0 0 64 48" width="32" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M31 24 C22 8, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="#f9e79f" stroke="#d4af37" stroke-width="1.6"/>
+            <path d="M33 24 C42 8, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="#f9e79f" stroke="#d4af37" stroke-width="1.6"/>
+            <path d="M32 15 L32 34 M30 14 Q27 9 24 10 M34 14 Q37 9 40 10" stroke="#7b2cbf" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <h3>Estás Invitado</h3>
+        <p>Abre el sello dorado y acompáñanos en este vuelo especial</p>
+      </div>
+
+      <svg class="envelope-svg" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="envGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#8b45c7"/>
+            <stop offset="100%" stop-color="#5a189a"/>
+          </linearGradient>
+          <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#b57edc"/>
+            <stop offset="100%" stop-color="#7b2cbf"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="2" y="2" width="316" height="216" rx="12" fill="url(#envGrad)" stroke="#d4af37" stroke-width="1.5"/>
+        <rect x="9" y="9" width="302" height="202" rx="8" fill="none" stroke="#f3d27a" stroke-opacity="0.35" stroke-width="0.9"/>
+        <polygon points="2,218 160,120 2,22" fill="#5a189a" fill-opacity="0.65"/>
+        <polygon points="318,218 160,120 318,22" fill="#5a189a" fill-opacity="0.65"/>
+        <polygon points="2,218 318,218 160,120" fill="#3b0d54" fill-opacity="0.45"/>
+        <polygon class="env-flap" points="2,2 318,2 160,118" fill="url(#flapGrad)" stroke="#d4af37" stroke-width="1.2"/>
+      </svg>
+
+      <!-- Sello dorado de Mariposa (sin emoji) -->
+      <div class="envelope-seal" id="envelope-seal" role="button" aria-label="Abrir invitación">
+        <svg viewBox="0 0 64 48" width="30" height="24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M31 24 C21 7, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="#5a189a" stroke="#fff7d6" stroke-width="1.4"/>
+          <path d="M33 24 C43 7, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="#5a189a" stroke="#fff7d6" stroke-width="1.4"/>
+          <circle cx="20" cy="19" r="2.2" fill="#f9e79f"/>
+          <circle cx="44" cy="19" r="2.2" fill="#f9e79f"/>
+          <rect x="30.8" y="14" width="2.4" height="20" rx="1.2" fill="#fff7d6"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="envelope-to">
+      <span class="label">Para</span>
+      <span class="guest-name-text">Nuestra Familia y Amigos</span>
+    </div>
+
+    <p class="click-hint">Toca el sello dorado para abrir tu invitación</p>
+  </div>
+
+  <!-- INVITACIÓN PRINCIPAL -->
+  <div id="main-invitation">
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-butterflies" aria-hidden="true">
+        <span class="sky-butterfly hero-bf1">
+          <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="bf-wing-l" d="M31 24 C22 8, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="rgba(212,175,55,0.28)" stroke="#d4af37" stroke-width="1.5"/>
+            <path class="bf-wing-r" d="M33 24 C42 8, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="rgba(212,175,55,0.28)" stroke="#d4af37" stroke-width="1.5"/>
+            <rect x="30.8" y="16" width="2.4" height="17" rx="1.2" fill="#7b2cbf"/>
+          </svg>
+        </span>
+        <span class="sky-butterfly hero-bf2">
+          <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="bf-wing-l" d="M31 24 C22 8, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="rgba(181,126,220,0.32)" stroke="#9d4edd" stroke-width="1.4"/>
+            <path class="bf-wing-r" d="M33 24 C42 8, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="rgba(181,126,220,0.32)" stroke="#9d4edd" stroke-width="1.4"/>
+            <rect x="30.8" y="16" width="2.4" height="17" rx="1.2" fill="#d4af37"/>
+          </svg>
+        </span>
+        <span class="sky-butterfly hero-bf3">
+          <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="bf-wing-l" d="M31 24 C22 8, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="rgba(181,126,220,0.28)" stroke="#d4af37" stroke-width="1.4"/>
+            <path class="bf-wing-r" d="M33 24 C42 8, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="rgba(181,126,220,0.28)" stroke="#d4af37" stroke-width="1.4"/>
+            <rect x="30.8" y="16" width="2.4" height="17" rx="1.2" fill="#7b2cbf"/>
+          </svg>
+        </span>
+        <span class="sky-butterfly hero-bf4">
+          <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="bf-wing-l" d="M31 24 C22 8, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="rgba(212,175,55,0.26)" stroke="#d4af37" stroke-width="1.5"/>
+            <path class="bf-wing-r" d="M33 24 C42 8, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="rgba(212,175,55,0.26)" stroke="#d4af37" stroke-width="1.5"/>
+            <rect x="30.8" y="16" width="2.4" height="17" rx="1.2" fill="#7b2cbf"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="hero-crest" aria-hidden="true">
+        <span class="crest-line"></span>
+        <svg viewBox="0 0 64 48" width="44" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M31 24 C21 7, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="#fdf6dc" stroke="#d4af37" stroke-width="1.8"/>
+          <path d="M33 24 C43 7, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="#fdf6dc" stroke="#d4af37" stroke-width="1.8"/>
+          <circle cx="19" cy="19" r="2.2" fill="#d4af37"/>
+          <circle cx="45" cy="19" r="2.2" fill="#d4af37"/>
+          <path d="M32 14 L32 34 M30 13 Q26 7 22 9 M34 13 Q38 7 42 9" stroke="#7b2cbf" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span class="crest-line"></span>
+      </div>
+
+      <p class="hero-subtitle-top">Un sueño que despliega sus alas</p>
+      <h1 class="hero-name" data-quinceañera>Candy</h1>
+      <p class="hero-years">Mis Quince Años</p>
+
+      <p class="hero-greeting">
+        <strong>Querida familia y amigos</strong><br/>
+        Con la ilusión de vivir una noche inolvidable, los invitamos a celebrar conmigo
+        <em>este mágico vuelo hacia mis quince años</em>.
+      </p>
+
+      <p class="hero-date">
+        <span class="date-ornament" aria-hidden="true">✦</span>
+        Sábado, 06 de Febrero de 2027
+        <span class="date-ornament" aria-hidden="true">✦</span>
+      </p>
+
+      <!-- Countdown -->
+      <div class="countdown-grid">
+        <div class="countdown-box">
+          <span class="countdown-number" id="cd-days">00</span>
+          <span class="countdown-label">Días</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="cd-hours">00</span>
+          <span class="countdown-label">Horas</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="cd-minutes">00</span>
+          <span class="countdown-label">Min</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="cd-seconds">00</span>
+          <span class="countdown-label">Seg</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN SEPARADA: QUIEN INVITA -->
+    <section id="invitan">
+      <div class="text-center">
+        <span class="section-label">Con todo nuestro amor</span>
+        <h2 class="section-title">Invitan</h2>
+      </div>
+
+      <article class="royal-card invitan-card">
+        <div class="royal-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 48" width="46" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M31 24 C21 7, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="#f4eafd" stroke="#d4af37" stroke-width="1.8"/>
+            <path d="M33 24 C43 7, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="#f4eafd" stroke="#d4af37" stroke-width="1.8"/>
+            <path d="M32 13 L32 35 M30 12 Q26 7 23 8 M34 12 Q38 7 41 8" stroke="#5a189a" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="20" cy="19" r="2" fill="#d4af37"/>
+            <circle cx="44" cy="19" r="2" fill="#d4af37"/>
+          </svg>
+        </div>
+
+        <p class="invitan-message">
+          Julliana y Julio los invitan a celebrar esta fecha especial de nuestra bella quinceañera,
+          para compartir juntos una velada mágica rodeada de mariposas, alegría, familia y sueños que alzan vuelo.
+        </p>
+
+        <div class="gold-divider" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+
+        <div class="honor-names-block">
+          <p class="honor-fullname">Julliana del Pilar Samame Altamirano</p>
+          <span class="honor-amp">&amp;</span>
+          <p class="honor-fullname">Julio Reynaldo Samame Alvarez</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECCIÓN SEPARADA: PADRINOS -->
+    <section id="padrinos">
+      <div class="text-center">
+        <span class="section-label">Con gratitud y cariño</span>
+        <h2 class="section-title">Padrinos</h2>
+        <p class="section-subtitle">Quienes acompañan con su afecto y guía este nuevo vuelo</p>
+      </div>
+
+      <article class="royal-card padrinos-card">
+        <div class="royal-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="25" cy="36" r="11.5" stroke="#d4af37" stroke-width="2"/>
+            <circle cx="39" cy="36" r="11.5" stroke="#7b2cbf" stroke-width="2"/>
+            <path d="M31.5 16 C27 9, 19 9, 20 15 C21 19, 26 20, 31.5 17.5 Z" fill="#f9e79f" stroke="#d4af37" stroke-width="1.4"/>
+            <path d="M32.5 16 C37 9, 45 9, 44 15 C43 19, 38 20, 32.5 17.5 Z" fill="#f9e79f" stroke="#d4af37" stroke-width="1.4"/>
+            <line x1="32" y1="13" x2="32" y2="21" stroke="#5a189a" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="honor-names-block">
+          <p class="honor-fullname">Ytala del Rocio Samame Altamirano</p>
+          <span class="honor-amp">&amp;</span>
+          <p class="honor-fullname">Julio César Samame Altamirano</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ITINERARIO / LUGAR DEL EVENTO -->
+    <section id="itinerary">
+      <div class="text-center">
+        <span class="section-label">El gran día</span>
+        <h2 class="section-title">Lugar del Evento</h2>
+        <p class="section-subtitle">Una noche encantada entre mariposas para celebrar juntos</p>
+      </div>
+
+      <div class="single-event-wrap">
+        <article class="event-card">
+          <div class="royal-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 56" width="46" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M31 28 C21 11, 6 10, 8 24 C9 32, 20 33, 31 29 Z M31 29 C21 31, 13 40, 19 46 C24 50, 29 41, 31 31 Z" fill="#fdf6dc" stroke="#d4af37" stroke-width="1.8"/>
+              <path d="M33 28 C43 11, 58 10, 56 24 C55 32, 44 33, 33 29 Z M33 29 C43 31, 51 40, 45 46 C40 50, 35 41, 33 31 Z" fill="#fdf6dc" stroke="#d4af37" stroke-width="1.8"/>
+              <path d="M32 17 L32 39" stroke="#7b2cbf" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M16 9 L17 12 L20 13 L17 14 L16 17 L15 14 L12 13 L15 12 Z" fill="#d4af37"/>
+              <path d="M48 9 L49 12 L52 13 L49 14 L48 17 L47 14 L44 13 L47 12 Z" fill="#d4af37"/>
+            </svg>
+          </div>
+          <p class="event-type">Recepción &amp; Celebración</p>
+          <h3 class="event-name">Noche de Mariposas y Fantasía</h3>
+          <div class="event-detail">
+            <strong>08:00 PM</strong>
+            Local Casino de Guardia Civil<br/>
+            Calle Naturaleza 143<br/>
+            <span class="event-ref">Referencia: A espaldas del colegio Manuel Pardo</span>
+          </div>
+          <a href="#" id="btn-party-maps" class="btn-maps" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Ver en Google Maps
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- DRESS CODE -->
+    <section id="dresscode">
+      <div class="text-center">
+        <span class="section-label">Vestuario</span>
+        <h2 class="section-title">Código de Vestimenta</h2>
+      </div>
+
+      <div class="dresscode-card">
+        <div class="royal-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 14 L28 24 L36 24 L40 14" stroke="#7b2cbf" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M27 24 L17 50 C25 53 39 53 47 50 L37 24 Z" fill="#f3e8ff" stroke="#d4af37" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="25" y1="24" x2="39" y2="24" stroke="#d4af37" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3 class="dresscode-title">Elegante Formal</h3>
+        <p class="dresscode-desc">
+          Queremos que brilles en esta gran noche.<br/>
+          Sugerimos tonos suaves en armonía con nuestra noche de mariposas: lila claro, lavanda, rosa pastel, marfil o acentos dorados.
+        </p>
+
+        <div class="color-palette">
+          <div class="palette-swatch">
+            <div class="palette-dot" style="background:#e0b3ff" title="Lila Suave"></div>
+            <span>Lila</span>
+          </div>
+          <div class="palette-swatch">
+            <div class="palette-dot" style="background:#c38ef5" title="Lavanda"></div>
+            <span>Lavanda</span>
+          </div>
+          <div class="palette-swatch">
+            <div class="palette-dot" style="background:#f5c8dc" title="Rosa Pastel"></div>
+            <span>Rosa</span>
+          </div>
+          <div class="palette-swatch">
+            <div class="palette-dot" style="background:#fffaf0" title="Marfil"></div>
+            <span>Marfil</span>
+          </div>
+          <div class="palette-swatch">
+            <div class="palette-dot" style="background:#ebd078" title="Dorado"></div>
+            <span>Dorado</span>
+          </div>
+        </div>
+
+        <p class="dresscode-note">
+          Reservado el color morado intenso exclusivamente para la quinceañera.
+        </p>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="gallery">
+      <div class="text-center">
+        <span class="section-label">Recuerdos</span>
+        <h2 class="section-title">Galería de Fotos</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?w=400&h=400&fit=crop&crop=faces&q=80" alt="Foto 1" /></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=400&fit=crop&q=80" alt="Foto 2" /></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop&q=80" alt="Foto 3" /></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400&h=400&fit=crop&q=80" alt="Foto 4" /></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1490750967868-88df5691cc8a?w=400&h=400&fit=crop&q=80" alt="Foto 5" /></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1510172951991-856a654063f9?w=400&h=400&fit=crop&q=80" alt="Foto 6" /></div>
+      </div>
+    </section>
+
+    <!-- LISTA DE REGALOS -->
+    <section id="gifts">
+      <div class="text-center">
+        <span class="section-label">Sugerencias de Obsequios</span>
+        <h2 class="section-title">Lista de Regalos</h2>
+        <p class="section-subtitle">
+          Tu presencia es mi mayor tesoro. Si deseas obsequiarme un detalle especial,
+          te compartimos estas opciones referenciales de marcas y productos peruanos:
+        </p>
+      </div>
+
+      <div class="gifts-showcase-grid">
+        <article class="gift-item-card">
+          <div class="gift-thumb">
+            <img src="img/regalos/skincare.jpg" alt="Skincare suave - productos peruanos" loading="lazy" />
+          </div>
+          <div class="gift-item-body">
+            <h3 class="gift-title">Skincare suave</h3>
+            <p class="gift-desc">Cuidado facial delicado y botánico peruano (ej. Lou Botanicals, Botania, Yanbal Sentiva o Ésika).</p>
+          </div>
+        </article>
+
+        <article class="gift-item-card">
+          <div class="gift-thumb">
+            <img src="img/regalos/maquillaje.jpg" alt="Maquillaje - productos peruanos" loading="lazy" />
+          </div>
+          <div class="gift-item-body">
+            <h3 class="gift-title">Maquillaje</h3>
+            <p class="gift-desc">Tonos suaves y luminosos (ej. Yanbal, Ésika, L'Bel o Cyzone).</p>
+          </div>
+        </article>
+
+        <article class="gift-item-card">
+          <div class="gift-thumb">
+            <img src="img/regalos/perfumes.jpg" alt="Perfumes - fragancias peruanas" loading="lazy" />
+          </div>
+          <div class="gift-item-body">
+            <h3 class="gift-title">Perfumes</h3>
+            <p class="gift-desc">Aromas florales o dulces (ej. Yanbal Ccori / Gaïa, L'Bel o Ésika).</p>
+          </div>
+        </article>
+
+        <article class="gift-item-card">
+          <div class="gift-thumb">
+            <img src="img/regalos/joyas.jpg" alt="Joyas peruanas - anillos, collares, aretes o pulseras" loading="lazy" />
+          </div>
+          <div class="gift-item-body">
+            <h3 class="gift-title">Joyas</h3>
+            <p class="gift-subdetail">Anillos, collares, aretes o pulseras</p>
+            <p class="gift-desc">Plata peruana 925 o detalles dorados (ej. Ilaria Perú, Sissai o Yanbal).</p>
+          </div>
+        </article>
+
+        <article class="gift-item-card">
+          <div class="gift-thumb">
+            <img src="img/regalos/carteras.jpg" alt="Carteras peruanas" loading="lazy" />
+          </div>
+          <div class="gift-item-body">
+            <h3 class="gift-title">Carteras</h3>
+            <p class="gift-desc">Carteras o bolsos elegantes en tonos pastel o neutros (ej. Renzo Costa, Donna Cattiva o Tizza).</p>
+          </div>
+        </article>
+
+        <article class="gift-item-card">
+          <div class="gift-thumb">
+            <img src="img/regalos/deportivos.jpg" alt="Productos deportivos peruanos" loading="lazy" />
+          </div>
+          <div class="gift-item-body">
+            <h3 class="gift-title">Productos deportivos</h3>
+            <p class="gift-desc">Indumentaria o accesorios deportivos (ej. Walon, Marathon u Olimpo).</p>
+          </div>
+        </article>
+
+        <article class="gift-item-card">
+          <div class="gift-thumb">
+            <img src="img/regalos/peluches.jpg" alt="Peluches artesanales peruanos" loading="lazy" />
+          </div>
+          <div class="gift-item-body">
+            <h3 class="gift-title">Peluches</h3>
+            <p class="gift-desc">Peluches suaves o tiernas alpacas artesanales peruanas (ej. artesanía peruana o Rosatel).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- LLUVIA DE SOBRES / COMPROBANTE Y DEDICATORIA -->
+    <section id="lluvia-de-sobres">
+      <div class="text-center">
+        <span class="section-label">Si deseas realizar un aporte</span>
+        <h2 class="section-title">Lluvia de Sobres</h2>
+        <p class="section-subtitle">
+          Si no deseas elegir un obsequio de la lista o prefieres brindarlo en dinero,
+          elige tu modalidad y envíanos tu dedicatoria.
+        </p>
+      </div>
+
+      <div class="royal-card receipt-card">
+        <form id="gift-receipt-form" novalidate>
+          <div class="form-group">
+            <label>Modalidad:</label>
+            <div class="method-pills" role="radiogroup" aria-label="Modalidad del obsequio">
+              <label class="method-pill">
+                <input type="radio" name="paymentMethod" value="Yape" checked />
+                <span>Yape</span>
+              </label>
+              <label class="method-pill">
+                <input type="radio" name="paymentMethod" value="Transferencia bancaria" />
+                <span>Cuenta bancaria</span>
+              </label>
+              <label class="method-pill">
+                <input type="radio" name="paymentMethod" value="Efectivo" />
+                <span>Efectivo</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Datos dinámicos según la modalidad elegida (sin exponer números ni cuentas públicamente) -->
+          <div class="method-info-box" id="info-yape">
+            <span class="account-caption">Yape</span>
+            <span class="account-text-note">Solicita el número de Yape directamente por interno con la familia. Luego sube aquí tu captura y dedicatoria.</span>
+          </div>
+
+          <div class="method-info-box hidden" id="info-bcp">
+            <span class="account-caption">Transferencia Bancaria</span>
+            <span class="account-text-note">Solicita los datos de la cuenta bancaria directamente por interno con la familia. Luego sube aquí tu captura y dedicatoria.</span>
+          </div>
+
+          <div class="method-info-box hidden" id="info-efectivo">
+            <span class="account-caption">Entrega en el evento</span>
+            <span class="account-text-note">Podrás entregar tu sobre en efectivo el día de la recepción y dejar tu dedicatoria aquí.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="gift-from">De:</label>
+            <input type="text" id="gift-from" name="from" placeholder="Ej: Luz" maxlength="80" required />
+          </div>
+
+          <div class="form-group">
+            <label for="gift-dedication">Dedicatoria:</label>
+            <textarea id="gift-dedication" name="dedication" rows="3" placeholder="Ej: Muchas felicidades en tus quince años, Candy..." maxlength="400" required></textarea>
+          </div>
+
+          <div class="form-group" id="screenshot-group">
+            <label for="gift-screenshot">Captura del depósito o Yape:</label>
+            <label for="gift-screenshot" class="upload-zone" id="upload-zone">
+              <input type="file" id="gift-screenshot" name="screenshot" accept="image/*" class="sr-only" />
+              <div class="upload-placeholder" id="upload-placeholder">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span class="upload-title">Subir captura del depósito o Yape</span>
+                <span class="upload-hint">Selecciona una imagen desde tu celular o computadora</span>
+              </div>
+              <div class="upload-preview hidden" id="upload-preview">
+                <img id="screenshot-preview-img" src="" alt="Vista previa del comprobante" />
+                <div class="upload-file-meta">
+                  <span id="screenshot-file-name">captura.jpg</span>
+                  <span class="upload-change-text">Toca para cambiar imagen</span>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit-receipt" id="btn-submit-receipt">
+            Enviar comprobante y dedicatoria
+          </button>
+        </form>
+
+        <div id="receipt-success" class="receipt-success hidden">
+          <div class="royal-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 48" width="44" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M31 24 C21 7, 4 6, 6 20 C7 29, 19 30, 31 26 Z M31 26 C21 28, 12 37, 18 43 C23 47, 29 38, 31 28 Z" fill="#f9e79f" stroke="#d4af37" stroke-width="1.7"/>
+              <path d="M33 24 C43 7, 60 6, 58 20 C57 29, 45 30, 33 26 Z M33 26 C43 28, 52 37, 46 43 C41 47, 35 38, 33 28 Z" fill="#f9e79f" stroke="#d4af37" stroke-width="1.7"/>
+              <rect x="30.8" y="15" width="2.4" height="19" rx="1.2" fill="#5a189a"/>
+            </svg>
+          </div>
+          <h3 class="receipt-thanks">Gracias por tu hermoso detalle, <span id="summary-from"></span></h3>
+          <p class="summary-method">Modalidad: <strong id="summary-method"></strong></p>
+          <blockquote class="summary-dedication" id="summary-dedication"></blockquote>
+
+          <div class="summary-thumb-wrap" id="summary-thumb-wrap">
+            <img id="summary-screenshot-img" src="" alt="Captura adjunta" />
+          </div>
+
+          <p class="receipt-share-note" id="receipt-share-note">
+            Presiona el botón para enviar tu dedicatoria y adjuntar la captura por WhatsApp:
+          </p>
+
+          <div class="receipt-actions">
+            <button type="button" id="btn-share-native" class="btn-share-native hidden">
+              Compartir captura y dedicatoria
+            </button>
+            <a href="#" id="btn-send-receipt-wa" class="btn-whatsapp" target="_blank" rel="noopener">
+              Enviar por WhatsApp
+            </a>
+            <button type="button" id="btn-reset-receipt" class="btn-reset-receipt">
+              Enviar otro mensaje
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section id="rsvp">
+      <div class="text-center">
+        <span class="section-label">Confirmación</span>
+        <h2 class="section-title">¿Nos Acompañas?</h2>
+      </div>
+
+      <div class="rsvp-card">
+        <p class="rsvp-note">
+          Confirma tu asistencia antes del <strong>27 de Enero de 2027</strong>.
+        </p>
+
+        <a href="#" id="btn-whatsapp" class="btn-whatsapp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.18 0 .43-.07.67.51.24.58.82 2.01.89 2.16.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.58.35.08.13.08.74-.16 1.42z"/>
+          </svg>
+          Confirmar por WhatsApp
+        </a>
+        <p class="rsvp-hint">Se abrirá WhatsApp con el mensaje listo para elegir el contacto de la familia.</p>
+      </div>
+    </section>
+
+    <!-- FOOTER CON DERECHOS DE CREACIÓN -->
+    <footer>
+      <div class="footer-crest" aria-hidden="true">
+        <svg viewBox="0 0 64 48" width="38" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M31 24 C21 8, 5 7, 7 20 C8 28, 19 29, 31 25.5 Z M31 25.5 C21 28, 13 36, 18 42 C23 46, 29 37, 31 28 Z" fill="#f9e79f" stroke="#d4af37" stroke-width="1.6"/>
+          <path d="M33 24 C43 8, 59 7, 57 20 C56 28, 45 29, 33 25.5 Z M33 25.5 C43 28, 51 36, 46 42 C41 46, 35 37, 33 28 Z" fill="#f9e79f" stroke="#d4af37" stroke-width="1.6"/>
+          <rect x="31" y="15" width="2" height="17" rx="1" fill="#7b2cbf"/>
+        </svg>
+      </div>
+      <p class="footer-love">Con amor, Candy</p>
+      <p class="footer-family">y familia</p>
+      <div class="footer-divider"></div>
+      <p class="footer-credits">
+        © 2026 Luz Montenegro Studio · <a href="#" style="text-decoration: underline;">Términos de uso</a> · <a href="#" style="text-decoration: underline;">Políticas de privacidad</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar imagen">✕</button>
+    <img id="lightbox-img" src="" alt="Foto ampliada" />
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- BOTÓN MÚSICA -->
+  <button id="music-btn" class="hidden" aria-label="Reproducir o pausar música"></button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
